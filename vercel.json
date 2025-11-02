@@ -1,0 +1,27 @@
+{
+    "builds": [
+      {
+        "src": "backend/main.py",
+        "use": "@vercel/python",
+        "config": { "installCommand": "pip install -r requirements.txt" }
+      },
+      {
+        "src": "frontend/index.html",
+        "use": "@vercel/static"
+      },
+      {
+        "src": "frontend/app.js",
+        "use": "@vercel/static"
+      },
+      {
+        "src": "frontend/style.css",
+        "use": "@vercel/static"
+      }
+    ],
+    "rewrites": [
+      { "source": "/api/(.*)", "destination": "/backend/main.py" },
+      { "source": "/style.css", "destination": "/frontend/style.css" },
+      { "source": "/app.js", "destination": "/frontend/app.js" },
+      { "source": "/(.*)", "destination": "/frontend/index.html" }
+    ]
+  }

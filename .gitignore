@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Credentials
+.env
+token.json
+credentials.json
+test.db
+
+# OS
+.DS_Store
